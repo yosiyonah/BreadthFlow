@@ -1448,7 +1448,7 @@ def demo(quick):
         dual_logger.log("ERROR", f"❌ Demo failed: {str(e)}")
         dual_logger.complete('failed')
 
-@cli.command()
+@cli.command(name="setup-kibana")
 def setup_kibana():
     """Setup Kibana dashboards and index patterns"""
     print("🔧 Setting up Kibana for BreadthFlow...")
@@ -1470,6 +1470,10 @@ def setup_kibana():
     print("📊 Access Kibana at: http://localhost:5601")
     print("🔍 Index pattern: breadthflow-logs")
     print("💡 Run some commands to populate data, then create dashboards in Kibana")
+
+
+# Support both dashed and underscored invocation styles
+cli.add_command(setup_kibana, "setup_kibana")
 
 if __name__ == '__main__':
     cli()
